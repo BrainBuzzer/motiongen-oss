@@ -1,0 +1,4 @@
+interface:
+  display_name: "LinkageLab AI"
+  short_description: "Build and verify mechanisms with LinkageLab"
+  default_prompt: "Use $linkagelab-ai to create or modify this mechanism, then validate and analyze it."

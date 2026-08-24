@@ -1,0 +1,115 @@
+{
+  "name": "@linkagelab/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Secure Electron desktop shell for LinkageLab.",
+  "author": "LinkageLab contributors",
+  "homepage": "https://github.com/BrainBuzzer/motiongen-oss",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BrainBuzzer/motiongen-oss.git"
+  },
+  "license": "MIT",
+  "main": "dist/main.cjs",
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm build && concurrently --kill-others-on-fail --names web,desktop --prefix-colors cyan,magenta \"pnpm --filter @linkagelab/web dev --host 127.0.0.1\" \"wait-on http-get://127.0.0.1:5173 && cross-env LINKAGELAB_RENDERER_URL=http://127.0.0.1:5173 electron .\"",
+    "build": "pnpm build:main && pnpm build:preload",
+    "build:main": "esbuild src/main.ts --bundle --platform=node --format=cjs --target=node22 --external:electron --outfile=dist/main.cjs",
+    "build:preload": "esbuild src/preload.ts --bundle --platform=node --format=cjs --target=node22 --external:electron --outfile=dist/preload.cjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "test:smoke": "pnpm package:dir && node scripts/smoke.mjs",
+    "prepare:renderer": "pnpm --filter @linkagelab/web build",
+    "package": "pnpm prepare:renderer && pnpm build && electron-builder",
+    "package:dir": "pnpm prepare:renderer && pnpm build && electron-builder --dir",
+    "package:mac": "pnpm prepare:renderer && pnpm build && electron-builder --mac",
+    "package:win": "pnpm prepare:renderer && pnpm build && electron-builder --win",
+    "package:linux": "pnpm prepare:renderer && pnpm build && electron-builder --linux"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.15",
+    "concurrently": "^10.0.5",
+    "cross-env": "^10.1.0",
+    "electron": "^43.4.1",
+    "electron-builder": "^26.15.3",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.11",
+    "wait-on": "^9.1.0"
+  },
+  "build": {
+    "appId": "io.linkagelab.desktop",
+    "productName": "LinkageLab",
+    "copyright": "Copyright © 2026 LinkageLab contributors",
+    "electronVersion": "43.4.1",
+    "asar": true,
+    "compression": "maximum",
+    "npmRebuild": false,
+    "electronFuses": {
+      "runAsNode": false,
+      "enableCookieEncryption": true,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true,
+      "loadBrowserProcessSpecificV8Snapshot": false,
+      "grantFileProtocolExtraPrivileges": false
+    },
+    "artifactName": "${productName}-${version}-${os}-${arch}.${ext}",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "package.json",
+      "build/icon.svg"
+    ],
+    "extraResources": [
+      {
+        "from": "../web/dist",
+        "to": "web",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "../../LICENSE",
+        "to": "LICENSE"
+      }
+    ],
+    "mac": {
+      "category": "public.app-category.graphics-design",
+      "hardenedRuntime": true,
+      "signIgnore": "\\.pak$",
+      "target": [
+        "dmg",
+        "zip"
+      ]
+    },
+    "win": {
+      "executableName": "LinkageLab",
+      "requestedExecutionLevel": "asInvoker",
+      "target": [
+        "nsis",
+        "zip"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "deleteAppDataOnUninstall": false
+    },
+    "linux": {
+      "category": "Graphics",
+      "executableName": "linkagelab",
+      "maintainer": "LinkageLab contributors",
+      "target": [
+        "AppImage",
+        "deb"
+      ]
+    },
+    "publish": null
+  }
+}

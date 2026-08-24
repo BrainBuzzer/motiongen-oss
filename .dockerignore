@@ -1,0 +1,14 @@
+.git
+.github
+.DS_Store
+**/node_modules
+**/dist
+**/release
+**/coverage
+**/.vite
+*.log
+.env
+.env.*
+!.env.example
+docs
+design-system

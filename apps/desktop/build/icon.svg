@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title description">
+  <title id="title">LinkageLab icon</title>
+  <desc id="description">Three connected mechanism links arranged into an abstract letter L.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#17324d"/>
+      <stop offset="1" stop-color="#0d1f31"/>
+    </linearGradient>
+    <linearGradient id="link" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffb000"/>
+      <stop offset="1" stop-color="#ff7a00"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#background)"/>
+  <path d="M142 132v246h228" fill="none" stroke="#dce8f2" stroke-linecap="round" stroke-width="44"/>
+  <path d="m142 276 126-94 102 196" fill="none" stroke="url(#link)" stroke-linecap="round" stroke-linejoin="round" stroke-width="34"/>
+  <g fill="#f7fafc" stroke="#17324d" stroke-width="13">
+    <circle cx="142" cy="276" r="29"/>
+    <circle cx="268" cy="182" r="29"/>
+    <circle cx="370" cy="378" r="29"/>
+  </g>
+</svg>

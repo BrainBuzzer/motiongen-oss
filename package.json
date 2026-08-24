@@ -1,0 +1,37 @@
+{
+  "name": "linkagelab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Open-source planar mechanism design, simulation, analysis, and synthesis.",
+  "author": "Aditya Giri and LinkageLab contributors",
+  "homepage": "https://github.com/BrainBuzzer/motiongen-oss#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BrainBuzzer/motiongen-oss.git"
+  },
+  "bugs": {
+    "url": "https://github.com/BrainBuzzer/motiongen-oss/issues"
+  },
+  "license": "MIT",
+  "packageManager": "pnpm@10.33.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @linkagelab/web dev",
+    "dev:desktop": "pnpm --filter @linkagelab/desktop dev",
+    "ai": "node packages/ai/dist/cli.js",
+    "mcp": "node packages/ai/dist/cli.js mcp",
+    "build": "pnpm -r --if-present build",
+    "build:web": "pnpm --filter @linkagelab/web build",
+    "build:desktop": "pnpm --filter @linkagelab/desktop build",
+    "test": "pnpm -r --if-present test",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "check": "pnpm typecheck && pnpm test && pnpm build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.15",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.11"
+  }
+}
