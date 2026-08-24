@@ -21,7 +21,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "test": "vitest run",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "typecheck": "pnpm --filter @linkagelab/kinematics build && tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
     "@linkagelab/kinematics": "workspace:*",
